@@ -1,0 +1,4 @@
+main:
+    path: /api/{payment_provider_name}/charge
+    methods: [POST]
+    controller: App\Action\CreateChargeAction

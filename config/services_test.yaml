@@ -1,0 +1,7 @@
+services:
+    App\Tests\Mock\Shift4CreateChargeClient:
+        public: true
+        autowire: true
+        autoconfigure: true
+
+    App\PaymentProvider\Shift4\HttpClient\Charge\Shift4CreateChargeClientInterface: '@App\Tests\Mock\Shift4CreateChargeClientMock'

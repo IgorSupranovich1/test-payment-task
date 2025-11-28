@@ -1,0 +1,30 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/DependencyInjection/'
+            - '../src/Entity/'
+            - '../src/Kernel.php'
+
+    App\Action\:
+      resource: '%kernel.project_dir%/src/Action/*.php'
+      tags: ['controller.service_arguments']
+
+    App\PaymentProvider\Shift4\HttpClient\Charge\Shift4CreateChargeClient:
+        arguments:
+            $baseUri: '%env(SHIFT4_BASE_URI)%'
+            $shift4AuthToken: '%env(SHIFT4_AUTH_TOKEN)%'
+
+    App\PaymentProvider\PaymentProviderResolver:
+      calls:
+        - [addProvider, ['shift4', '@App\PaymentProvider\Shift4\Shift4']]
+
+    GuzzleHttp\Client: ~
+
+    App\Listener\ExceptionListener:
+      tags:
+        - { name: kernel.event_listener, event: kernel.exception }

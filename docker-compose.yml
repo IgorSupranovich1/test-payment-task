@@ -1,0 +1,20 @@
+services:
+  nginx:
+    volumes:
+      - './public:/app/public'
+    build:
+      context: .
+      dockerfile: docker/containers/nginx/Dockerfile
+    ports:
+      - '80:80'
+    depends_on:
+      - php
+  php:
+    build:
+      context: .
+      dockerfile: docker/containers/php/Dockerfile
+    environment:
+      - APP_ENV
+      - APP_DEBUG
+    volumes:
+      - './:/app'
